@@ -1,0 +1,196 @@
+{
+ "model": "hyb_mix_r64",
+ "repo": "(new) hybrid: GRU + local/global attention stack",
+ "target_repo": "LM_Dec_Long_HybridMix_GlobalLocal_W64",
+ "category": "Long",
+ "upstream": "lucidrains/x-transformers (MIT), pip 2.31.7 + torch.nn",
+ "unified": [
+  "hyb_mix_r with window 64: GRU, 3 global NoPE layers, 3 window-64 RoPE layers"
+ ],
+ "torch": "2.5.1+cu124",
+ "gpu": "NVIDIA GeForce RTX 4090",
+ "stage": "lm05v3s3",
+ "started": "2026-11-24 12:34:22",
+ "smoke": false,
+ "levels": {
+  "4": {
+   "queries": 1,
+   "distinct": true,
+   "steps": 6000,
+   "capped": false,
+   "diverged": false,
+   "bf16": true,
+   "final_loss": 0.0002462416887283325,
+   "minutes": 4.9,
+   "history": [
+    {
+     "step": 500,
+     "loss": 4.2164788246154785,
+     "acc": 0.015625
+    },
+    {
+     "step": 1000,
+     "loss": 2.4099996089935303,
+     "acc": 0.171875
+    },
+    {
+     "step": 1500,
+     "loss": 1.9496216773986816,
+     "acc": 0.171875
+    },
+    {
+     "step": 2000,
+     "loss": 1.7577625513076782,
+     "acc": 0.25
+    },
+    {
+     "step": 2500,
+     "loss": 1.8027490377426147,
+     "acc": 0.203125
+    },
+    {
+     "step": 3000,
+     "loss": 2.0260870456695557,
+     "acc": 0.25
+    },
+    {
+     "step": 3500,
+     "loss": 1.9867292642593384,
+     "acc": 0.328125
+    },
+    {
+     "step": 4000,
+     "loss": 1.2298468351364136,
+     "acc": 0.4375
+    },
+    {
+     "step": 4500,
+     "loss": 0.17340131103992462,
+     "acc": 0.953125
+    },
+    {
+     "step": 5000,
+     "loss": 0.0015445671742781997,
+     "acc": 1.0
+    },
+    {
+     "step": 5500,
+     "loss": 0.0005529533373191953,
+     "acc": 1.0
+    },
+    {
+     "step": 6000,
+     "loss": 0.0002462416887283325,
+     "acc": 0.96875
+    }
+   ],
+   "test": {
+    "512": {
+     "normal": 0.990234375,
+     "keys": 0.224609375,
+     "values": 0.017578125,
+     "true_recall": 0.765625
+    },
+    "2048": {
+     "normal": 0.9921875,
+     "keys": 0.158203125,
+     "values": 0.017578125,
+     "true_recall": 0.833984375
+    }
+   },
+   "value_set_baseline": 0.25,
+   "chance": 0.015625,
+   "micro_batch": null
+  },
+  "16": {
+   "queries": 4,
+   "distinct": true,
+   "steps": 6000,
+   "capped": false,
+   "diverged": false,
+   "bf16": true,
+   "final_loss": 0.002690729685127735,
+   "minutes": 4.9,
+   "history": [
+    {
+     "step": 500,
+     "loss": 4.199714183807373,
+     "acc": 0.01953125
+    },
+    {
+     "step": 1000,
+     "loss": 3.7016704082489014,
+     "acc": 0.0625
+    },
+    {
+     "step": 1500,
+     "loss": 3.5021252632141113,
+     "acc": 0.078125
+    },
+    {
+     "step": 2000,
+     "loss": 3.286515951156616,
+     "acc": 0.06640625
+    },
+    {
+     "step": 2500,
+     "loss": 3.1963002681732178,
+     "acc": 0.06640625
+    },
+    {
+     "step": 3000,
+     "loss": 3.1050682067871094,
+     "acc": 0.078125
+    },
+    {
+     "step": 3500,
+     "loss": 2.985541343688965,
+     "acc": 0.08203125
+    },
+    {
+     "step": 4000,
+     "loss": 2.942519187927246,
+     "acc": 0.0703125
+    },
+    {
+     "step": 4500,
+     "loss": 2.992659330368042,
+     "acc": 0.07421875
+    },
+    {
+     "step": 5000,
+     "loss": 2.875476598739624,
+     "acc": 0.09375
+    },
+    {
+     "step": 5500,
+     "loss": 0.01856035739183426,
+     "acc": 0.9921875
+    },
+    {
+     "step": 6000,
+     "loss": 0.002690729685127735,
+     "acc": 0.99609375
+    }
+   ],
+   "test": {
+    "512": {
+     "normal": 0.99658203125,
+     "keys": 0.0390625,
+     "values": 0.0166015625,
+     "true_recall": 0.95751953125
+    },
+    "2048": {
+     "normal": 0.9970703125,
+     "keys": 0.0263671875,
+     "values": 0.0146484375,
+     "true_recall": 0.970703125
+    }
+   },
+   "value_set_baseline": 0.0625,
+   "chance": 0.015625,
+   "micro_batch": null
+  }
+ },
+ "seconds": 584.5
+}

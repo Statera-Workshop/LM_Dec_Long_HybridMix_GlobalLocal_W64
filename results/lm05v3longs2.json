@@ -1,0 +1,208 @@
+{
+ "model": "hyb_mix_r64",
+ "repo": "(new) hybrid: GRU + local/global attention stack",
+ "target_repo": "LM_Dec_Long_HybridMix_GlobalLocal_W64",
+ "category": "Long",
+ "upstream": "lucidrains/x-transformers (MIT), pip 2.31.7 + torch.nn",
+ "unified": [
+  "hyb_mix_r with window 64: GRU, 3 global NoPE layers, 3 window-64 RoPE layers"
+ ],
+ "torch": "2.5.1+cu124",
+ "gpu": "NVIDIA GeForce RTX 4090",
+ "stage": "lm05v3longs2",
+ "started": "2026-11-24 21:23:22",
+ "smoke": false,
+ "levels": {
+  "4": {
+   "queries": 1,
+   "distinct": true,
+   "steps": 30000,
+   "capped": false,
+   "diverged": false,
+   "bf16": true,
+   "final_loss": 6.831957307440462e-06,
+   "minutes": 25.0,
+   "history": [
+    {
+     "step": 2500,
+     "loss": 1.9712803363800049,
+     "acc": 0.234375
+    },
+    {
+     "step": 5000,
+     "loss": 1.6751136779785156,
+     "acc": 0.234375
+    },
+    {
+     "step": 7500,
+     "loss": 1.5829925537109375,
+     "acc": 0.234375
+    },
+    {
+     "step": 10000,
+     "loss": 0.00023908236471470445,
+     "acc": 1.0
+    },
+    {
+     "step": 12500,
+     "loss": 2.355016658839304e-05,
+     "acc": 1.0
+    },
+    {
+     "step": 15000,
+     "loss": 0.00010335046681575477,
+     "acc": 1.0
+    },
+    {
+     "step": 17500,
+     "loss": 6.262017450353596e-06,
+     "acc": 1.0
+    },
+    {
+     "step": 20000,
+     "loss": 2.2649460333923344e-06,
+     "acc": 1.0
+    },
+    {
+     "step": 22500,
+     "loss": 0.0003597781469579786,
+     "acc": 1.0
+    },
+    {
+     "step": 25000,
+     "loss": 1.3485512226907304e-06,
+     "acc": 1.0
+    },
+    {
+     "step": 27500,
+     "loss": 2.8992246370762587e-05,
+     "acc": 1.0
+    },
+    {
+     "step": 30000,
+     "loss": 6.831957307440462e-06,
+     "acc": 1.0
+    }
+   ],
+   "test": {
+    "512": {
+     "normal": 1.0,
+     "keys": 0.083984375,
+     "values": 0.017578125,
+     "true_recall": 0.916015625
+    },
+    "2048": {
+     "normal": 0.998046875,
+     "keys": 0.080078125,
+     "values": 0.017578125,
+     "true_recall": 0.91796875
+    },
+    "8192": {
+     "normal": 0.998046875,
+     "keys": 0.052734375,
+     "values": 0.013671875,
+     "true_recall": 0.9453125
+    }
+   },
+   "value_set_baseline": 0.25,
+   "chance": 0.015625,
+   "micro_batch": 4
+  },
+  "16": {
+   "queries": 4,
+   "distinct": true,
+   "steps": 30000,
+   "capped": false,
+   "diverged": false,
+   "bf16": true,
+   "final_loss": 6.290551391430199e-05,
+   "minutes": 25.0,
+   "history": [
+    {
+     "step": 2500,
+     "loss": 3.1418256759643555,
+     "acc": 0.08984375
+    },
+    {
+     "step": 5000,
+     "loss": 9.283489634981379e-05,
+     "acc": 1.0
+    },
+    {
+     "step": 7500,
+     "loss": 0.0009526318171992898,
+     "acc": 1.0
+    },
+    {
+     "step": 10000,
+     "loss": 1.875154339359142e-05,
+     "acc": 1.0
+    },
+    {
+     "step": 12500,
+     "loss": 5.198298822506331e-06,
+     "acc": 1.0
+    },
+    {
+     "step": 15000,
+     "loss": 3.3526616789458785e-06,
+     "acc": 1.0
+    },
+    {
+     "step": 17500,
+     "loss": 2.2714548322255723e-06,
+     "acc": 1.0
+    },
+    {
+     "step": 20000,
+     "loss": 1.1619461474765558e-05,
+     "acc": 1.0
+    },
+    {
+     "step": 22500,
+     "loss": 9.174449951387942e-05,
+     "acc": 1.0
+    },
+    {
+     "step": 25000,
+     "loss": 1.6568060345889535e-06,
+     "acc": 1.0
+    },
+    {
+     "step": 27500,
+     "loss": 1.435149442841066e-06,
+     "acc": 0.99609375
+    },
+    {
+     "step": 30000,
+     "loss": 6.290551391430199e-05,
+     "acc": 1.0
+    }
+   ],
+   "test": {
+    "512": {
+     "normal": 1.0,
+     "keys": 0.03076171875,
+     "values": 0.0166015625,
+     "true_recall": 0.96923828125
+    },
+    "2048": {
+     "normal": 1.0,
+     "keys": 0.02001953125,
+     "values": 0.0146484375,
+     "true_recall": 0.97998046875
+    },
+    "8192": {
+     "normal": 0.9990234375,
+     "keys": 0.02294921875,
+     "values": 0.01904296875,
+     "true_recall": 0.97607421875
+    }
+   },
+   "value_set_baseline": 0.0625,
+   "chance": 0.015625,
+   "micro_batch": 4
+  }
+ },
+ "seconds": 3001.6
+}

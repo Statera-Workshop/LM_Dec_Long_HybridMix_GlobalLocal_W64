@@ -1,0 +1,83 @@
+{
+ "model": "hyb_mix_r64",
+ "repo": "(new) hybrid: GRU + local/global attention stack",
+ "target_repo": "LM_Dec_Long_HybridMix_GlobalLocal_W64",
+ "category": "Long",
+ "upstream": "lucidrains/x-transformers (MIT), pip 2.31.7 + torch.nn",
+ "unified": [
+  "hyb_mix_r with window 64: GRU, 3 global NoPE layers, 3 window-64 RoPE layers"
+ ],
+ "torch": "2.5.1+cu124",
+ "gpu": "NVIDIA GeForce RTX 3070 Ti",
+ "stage": "scaling",
+ "started": "2026-11-24 08:14:54",
+ "smoke": false,
+ "rows": [
+  {
+   "len": 512,
+   "train": {
+    "peak_mb": 164.0,
+    "ms": 46.0,
+    "dtype": "bf16"
+   },
+   "infer": {
+    "peak_mb": 47.4,
+    "ms": 18.0,
+    "dtype": "bf16"
+   }
+  },
+  {
+   "len": 1024,
+   "train": {
+    "peak_mb": 284.9,
+    "ms": 64.8,
+    "dtype": "bf16"
+   },
+   "infer": {
+    "peak_mb": 84.7,
+    "ms": 23.4,
+    "dtype": "bf16"
+   }
+  },
+  {
+   "len": 2048,
+   "train": {
+    "peak_mb": 668.3,
+    "ms": 74.4,
+    "dtype": "bf16"
+   },
+   "infer": {
+    "peak_mb": 223.8,
+    "ms": 36.4,
+    "dtype": "bf16"
+   }
+  },
+  {
+   "len": 4096,
+   "train": {
+    "peak_mb": 1901.2,
+    "ms": 169.8,
+    "dtype": "bf16"
+   },
+   "infer": {
+    "peak_mb": 760.2,
+    "ms": 75.4,
+    "dtype": "bf16"
+   }
+  },
+  {
+   "len": 8192,
+   "train": {
+    "peak_mb": 6167.1,
+    "ms": 375.9,
+    "dtype": "bf16"
+   },
+   "infer": {
+    "peak_mb": 2864.8,
+    "ms": 188.7,
+    "dtype": "bf16"
+   }
+  }
+ ],
+ "seconds": 6.7
+}

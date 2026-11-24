@@ -1,0 +1,50 @@
+{
+ "model": "hyb_mix_r64",
+ "repo": "(new) hybrid: GRU + local/global attention stack",
+ "target_repo": "LM_Dec_Long_HybridMix_GlobalLocal_W64",
+ "category": "Long",
+ "upstream": "lucidrains/x-transformers (MIT), pip 2.31.7 + torch.nn",
+ "unified": [
+  "hyb_mix_r with window 64: GRU, 3 global NoPE layers, 3 window-64 RoPE layers"
+ ],
+ "torch": "2.5.1+cu124",
+ "gpu": "NVIDIA GeForce RTX 4090",
+ "stage": "lm08",
+ "started": "2026-11-24 11:12:21",
+ "smoke": false,
+ "steps": 6000,
+ "capped": false,
+ "bf16": true,
+ "final_bits": 3.2921400579581244,
+ "test": {
+  "512": {
+   "bits_full": 3.2728132495934403
+  },
+  "2048": {
+   "bits_full": 3.252799198555908,
+   "bits_last512": 3.2492581187703053,
+   "gain_from_history": -0.0035410797856028076
+  },
+  "8192": {
+   "bits_full": 3.2701452827306055,
+   "bits_last512": 3.264084313144561,
+   "gain_from_history": -0.006060969586044518
+  }
+ },
+ "config": {
+  "train_len": 512,
+  "test_lens": [
+   512,
+   2048,
+   8192
+  ],
+  "batch": 16,
+  "steps": 6000,
+  "eval_every": 1000,
+  "eval_samples": 64,
+  "tail": 256,
+  "max_hours": 1.5
+ },
+ "minutes": 2.8,
+ "seconds": 168.6
+}

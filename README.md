@@ -4,8 +4,8 @@ HybridMix_GlobalLocal_W64 - Long family, decoder-only byte-level language model,
 
 ## Status
 
-- Verification level: **Reviewed**
-- Failure class: Experiment Incomplete: not run yet
+- Verification level: **Benchmarked (6 seed-repeat runs, see results)**
+- Failure class: none
 
 ## Provenance
 
@@ -20,7 +20,23 @@ All models share one protocol: 256-byte vocabulary, dim 512, 6 layers, 8 heads x
 
 ## Results
 
-- No results yet.
+- Parameters: 20.74 M
+- Causality check: pass (largest change of earlier outputs 0.0e+00)
+- Overfit check (4 x 256 bytes): 5.687 -> 0.001 nats, pass
+- LM-02 enwik8 (200M tokens): valid 1.412 / test 1.398 bits per byte
+- LM-02 enwik8 (1B tokens): valid 1.330 / test 1.326 bits per byte
+- Peak GPU memory at length 2048 (batch 1): train 668 MB, inference 224 MB
+- Peak GPU memory at length 8192 (batch 1): train 6167 MB, inference 2865 MB
+- LM-05 recall `lm05v3`: 4 pairs @ 512: 1.00 (keys removed 0.14); 4 pairs @ 2048: 1.00 (keys removed 0.11); 16 pairs @ 512: 1.00 (keys removed 0.03); 16 pairs @ 2048: 1.00 (keys removed 0.03)
+- LM-05 recall `lm05v3long`: 4 pairs @ 512: 1.00 (keys removed 0.06); 4 pairs @ 2048: 1.00 (keys removed 0.05); 4 pairs @ 8192: 0.99 (keys removed 0.03); 16 pairs @ 512: 0.07 (keys removed 0.07); 16 pairs @ 2048: 0.07 (keys removed 0.08); 16 pairs @ 8192: 0.07 (keys removed 0.06)
+- LM-05 recall `lm05v3s2`: 4 pairs @ 512: 0.40 (keys removed 0.25); 4 pairs @ 2048: 0.43 (keys removed 0.28); 16 pairs @ 512: 0.06 (keys removed 0.07); 16 pairs @ 2048: 0.06 (keys removed 0.07)
+- LM-05 recall `lm05v3s3`: 4 pairs @ 512: 0.99 (keys removed 0.22); 4 pairs @ 2048: 0.99 (keys removed 0.16); 16 pairs @ 512: 1.00 (keys removed 0.04); 16 pairs @ 2048: 1.00 (keys removed 0.03)
+- LM-05 recall `lm05v3longs2`: 4 pairs @ 512: 1.00 (keys removed 0.08); 4 pairs @ 2048: 1.00 (keys removed 0.08); 4 pairs @ 8192: 1.00 (keys removed 0.05); 16 pairs @ 512: 1.00 (keys removed 0.03); 16 pairs @ 2048: 1.00 (keys removed 0.02); 16 pairs @ 8192: 1.00 (keys removed 0.02)
+- LM-06 memory update `lm06`: @512: latest 0.99, unchanged 1.00, stale 0.00; @2048: latest 0.99, unchanged 1.00, stale 0.00
+- LM-06 memory update `lm06long`: @512: latest 1.00, unchanged 1.00, stale 0.00; @2048: latest 1.00, unchanged 1.00, stale 0.00; @8192: latest 0.91, unchanged 1.00, stale 0.09
+- LM-06 memory update `lm06s2`: @512: latest 1.00, unchanged 1.00, stale 0.00; @2048: latest 1.00, unchanged 1.00, stale 0.00
+- LM-06 memory update `lm06s3`: @512: latest 1.00, unchanged 1.00, stale 0.00; @2048: latest 0.99, unchanged 1.00, stale 0.01
+- LM-06 memory update `lm06longs2`: @512: latest 1.00, unchanged 1.00, stale 0.00; @2048: latest 1.00, unchanged 1.00, stale 0.00; @8192: latest 1.00, unchanged 1.00, stale 0.00
 
 ## Tests
 
